@@ -1,759 +1,197 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>디테일러명 부산 열정점 가격표</title>
-<meta name="description" content="부산·양산·김해 출장 디테일링 디테일러명 부산 열정점 공식 가격표 · 100% 예약제 · 010-6814-5834">
+<meta name="description" content="부산·양산·김해 출장 디테일링, 출장비 무료, 100% 예약제. 에바크리닝·유막제거+발수코팅·헤드라이트 복원 가격표.">
+<link rel="icon" href="logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-  :root {
-    --blue: #2563EB;
-    --blue-dark: #1D4ED8;
-    --blue-soft: #EFF6FF;
-    --blue-line: #BFDBFE;
-    --yellow: #FACC15;
-    --orange: #EA580C;
-    --orange-soft: #FFF7ED;
-    --naver: #03C75A;
-    --ink: #0F172A;
-    --ink-2: #334155;
-    --muted: #64748B;
-    --bg: #F1F5F9;
-    --card: #FFFFFF;
-    --line: #E2E8F0;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
-    background: linear-gradient(180deg, #E8F0FE 0%, #F8FAFC 380px, #F1F5F9 100%);
-    color: var(--ink);
-    line-height: 1.45;
-    padding-bottom: 92px;
-  }
-  .wrap {
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 16px 14px 28px;
-  }
-
-  /* 스크롤 시 상단 한 줄 슬라이드 목차 */
-  .slide-toc {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 60;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--line);
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-    transform: translateY(-100%);
-    opacity: 0;
-    transition: transform 0.2s ease, opacity 0.2s ease;
-    pointer-events: none;
-  }
-  .slide-toc.visible {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
-  }
-  .slide-toc-inner {
-    max-width: 520px;
-    margin: 0 auto;
-    display: flex;
-    gap: 7px;
-    overflow-x: auto;
-    padding: 10px 14px;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .slide-toc-inner::-webkit-scrollbar { display: none; }
-  .slide-pill {
-    flex: 0 0 auto;
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    color: var(--ink-2);
-    background: #F1F5F9;
-    border: 1px solid #E2E8F0;
-    white-space: nowrap;
-  }
-  .slide-pill.active {
-    background: var(--blue);
-    border-color: var(--blue);
-    color: #FFFFFF;
-  }
-  .slide-pill.sns { background: #FEF9C3; border-color: #FDE047; color: #854D0E; }
-  .slide-pill.cta-p { background: var(--orange-soft); border-color: #FDBA74; color: var(--orange); }
-
-  /* 3x3 목차 카드 */
-  .toc-card {
-    background: var(--card);
-    border-radius: 20px;
-    padding: 16px;
-    border: 1px solid #E2E8F0;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-    margin-bottom: 18px;
-  }
-  .toc-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-  .toc-title { font-size: 18px; font-weight: 800; color: var(--ink); }
-  .toc-sub { font-size: 13px; font-weight: 600; color: var(--muted); }
-  .toc-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-  .toc-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    min-height: 48px;
-    padding: 8px 6px;
-    border-radius: 12px;
-    font-size: 12.5px;
-    font-weight: 700;
-    word-break: keep-all;
-    line-height: 1.25;
-    text-decoration: none;
-    color: var(--ink);
-    background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    transition: transform 0.1s ease;
-  }
-  .toc-btn:active { transform: scale(0.97); }
-  .toc-btn.primary {
-    background: #E0ECFF;
-    border-color: #93C5FD;
-    color: #0F172A;
-  }
-  .toc-btn.yellow {
-    background: var(--yellow);
-    border-color: #EAB308;
-    color: #0F172A;
-    font-weight: 800;
-  }
-  .toc-btn.orange {
-    background: var(--orange);
-    border-color: #C2410C;
-    color: #FFFFFF;
-    font-weight: 800;
-  }
-
-  /* 히어로 */
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: #FFFFFF;
-    border: 1px solid #CBD5E1;
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ink-2);
-    margin-bottom: 14px;
-  }
-  .badge-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--orange);
-  }
-  .hero {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 12px;
-  }
-  .hero-logo {
-    width: 78px;
-    height: 78px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #FFFFFF;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-  }
-  .hero-title {
-    font-size: 25px;
-    font-weight: 900;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-  }
-  .hero-title .accent {
-    color: var(--blue);
-    box-shadow: inset 0 -6px 0 #FEF08A;
-  }
-  .hero-desc {
-    font-size: 15px;
-    color: var(--ink-2);
-    margin-bottom: 18px;
-    line-height: 1.55;
-  }
-  .hero-desc strong { color: var(--ink); }
-
-  /* 섹션 카드 */
-  .section {
-    background: var(--card);
-    border-radius: 18px;
-    padding: 18px 16px;
-    border: 1px solid var(--line);
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-    margin-bottom: 14px;
-    scroll-margin-top: 58px;
-  }
-  .sec-bar {
-    height: 4px;
-    margin: -18px -16px 14px;
-    border-radius: 18px 18px 0 0;
-  }
-  .bar-blue { background: var(--blue); }
-  .bar-yellow { background: #EAB308; }
-  .bar-orange { background: var(--orange); }
-  .bar-naver { background: var(--naver); }
-
-  .sec-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-bottom: 10px;
-    margin-bottom: 10px;
-    border-bottom: 1px solid var(--line);
-  }
-  .sec-title {
-    font-size: 19px;
-    font-weight: 900;
-    color: var(--ink);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .pill {
-    font-size: 12px;
-    font-weight: 800;
-    padding: 3px 9px;
-    border-radius: 999px;
-  }
-  .pill-blue { background: var(--blue-soft); color: var(--blue); }
-  .pill-yellow { background: #FEF9C3; color: #A16207; }
-  .pill-orange { background: var(--orange-soft); color: var(--orange); }
-  .pill-naver { background: #DCFCE7; color: #15803D; }
-
-  .sec-sub {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-
-  /* 가격 행 */
-  .row-1col {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px 2px;
-    border-bottom: 1px solid #F1F5F9;
-    font-size: 16px;
-  }
-  .row-1col:last-of-type { border-bottom: none; }
-  .row-label { font-weight: 700; color: var(--ink-2); }
-  .row-label small {
-    display: block;
-    font-size: 12.5px;
-    font-weight: 500;
-    color: var(--muted);
-    margin-top: 2px;
-  }
-  .row-price { font-size: 18px; font-weight: 900; color: var(--blue); white-space: nowrap; }
-  .row-price.orange { color: var(--orange); }
-  .row-price.ink { color: var(--ink); }
-
-  /* 2열/3열 표 */
-  table.ptable {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
-  }
-  table.ptable th {
-    text-align: right;
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--muted);
-    padding: 4px 4px 8px;
-    border-bottom: 1px solid var(--line);
-  }
-  table.ptable th:first-child { text-align: left; }
-  table.ptable th.blue { color: var(--blue); }
-  table.ptable th.orange { color: var(--orange); }
-  table.ptable td {
-    padding: 9px 4px;
-    border-bottom: 1px solid #F1F5F9;
-    text-align: right;
-    font-weight: 800;
-    font-size: 16px;
-    color: var(--ink);
-  }
-  table.ptable tr:last-child td { border-bottom: none; }
-  table.ptable td:first-child {
-    text-align: left;
-    font-weight: 700;
-    color: var(--ink-2);
-    font-size: 15px;
-  }
-  table.ptable td.blue { color: var(--blue); }
-  table.ptable td.orange { color: var(--orange); }
-
-  .info-box {
-    margin-top: 10px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: var(--blue-soft);
-    color: var(--blue-dark);
-    font-size: 13px;
-    font-weight: 700;
-    text-align: center;
-  }
-  .note {
-    margin-top: 8px;
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-
-  /* SNS 배너 & 스마트스토어 강조 배너 */
-  .sns-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .sns-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 15px;
-    border-radius: 14px;
-    text-decoration: none;
-    color: var(--ink);
-    border: 1px solid var(--line);
-    background: #F8FAFC;
-  }
-  .sns-left {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .sns-icon {
-    width: 38px;
-    height: 38px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 900;
-    font-size: 15px;
-    flex-shrink: 0;
-    color: #FFFFFF;
-  }
-  .ic-yt { background: #FF0000; }
-  .ic-ig { background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF); }
-  .ic-blog { background: #03C75A; }
-  .sns-name { font-size: 15.5px; font-weight: 800; color: var(--ink); }
-  .sns-desc { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
-  .sns-arrow { font-size: 13px; font-weight: 800; color: var(--blue); white-space: nowrap; }
-
-  .store-banner {
-    display: block;
-    text-decoration: none;
-    background: linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 100%);
-    border: 1.5px solid #4ADE80;
-    border-radius: 16px;
-    padding: 16px;
-    margin-bottom: 14px;
-    box-shadow: 0 4px 14px rgba(3, 199, 90, 0.1);
-  }
-  .store-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 6px;
-  }
-  .store-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--naver);
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 999px;
-  }
-  .store-go { font-size: 13px; font-weight: 800; color: #15803D; }
-  .store-title { font-size: 17.5px; font-weight: 900; color: var(--ink); margin-bottom: 3px; }
-  .store-desc { font-size: 13px; font-weight: 600; color: #166534; }
-
-  .link-list {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .ext-btn {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 13px 14px;
-    border-radius: 12px;
-    background: #F8FAFC;
-    border: 1px solid var(--line);
-    text-decoration: none;
-    color: var(--ink);
-    font-weight: 700;
-    font-size: 15px;
-  }
-  .ext-btn span.sub { font-size: 12.5px; color: var(--muted); font-weight: 600; }
-
-  .foot-notice {
-    text-align: center;
-    font-size: 12.5px;
-    color: var(--muted);
-    margin-top: 12px;
-  }
-
-  /* 하단 고정 CTA 바 */
-  .sticky-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(8px);
-    border-top: 1px solid var(--line);
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    z-index: 50;
-  }
-  .sticky-inner {
-    max-width: 520px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .cta {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    height: 48px;
-    border-radius: 12px;
-    font-size: 15.5px;
-    font-weight: 800;
-    text-decoration: none;
-  }
-  .cta-call { background: var(--blue); color: #FFFFFF; }
-  .cta-kakao { background: #FEE500; color: #191919; }
+:root{--blue:#1769ff;--blue2:#0b4fd6;--sky:#e8f1ff;--yellow:#ffe600;--orange:#ff7a00;--ink:#14213d;--mut:#64748b;--line:#e6edf7;--green:#03c75a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:var(--ink);background:#f3f7ff;padding-bottom:92px;font-variant-numeric:tabular-nums}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 28px}
+.jua{font-family:Jua,"Pretendard Variable",sans-serif;font-weight:400}
+/* 한줄 슬라이드 목차 */
+.compact{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:2px solid var(--blue);transform:translateY(-110%);transition:transform .25s}
+.compact.on{transform:none}
+.compact .row{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.compact .row::-webkit-scrollbar{display:none}
+.compact a{flex:0 0 auto;font-family:Jua,sans-serif;font-size:16px;padding:8px 14px;border-radius:999px;background:var(--sky);color:var(--blue2)}
+.compact a.act{background:var(--blue);color:#fff}
+.compact a.y{background:#fff6bf;color:#8a6d00}.compact a.o{background:#ffe8d1;color:#b45300}
+/* 히어로 */
+.hero{background:#fff;border-radius:24px;padding:20px 18px;box-shadow:0 6px 24px rgba(23,105,255,.08)}
+.menu-t{font-family:Jua,sans-serif;font-size:20px;margin-bottom:4px}
+.menu-s{color:var(--mut);font-size:14px;margin-bottom:12px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.menu a{font-family:Jua,sans-serif;font-size:17px;text-align:center;padding:16px 4px;border-radius:16px;background:#f1f5fb;line-height:1.25}
+.menu a.main{background:var(--sky);color:var(--blue2);box-shadow:inset 0 0 0 2px #bcd6ff}
+.menu a.y{background:var(--yellow)}
+.menu a.o{background:var(--orange);color:#fff}
+.badge{display:inline-block;margin-top:18px;background:var(--blue);color:#fff;font-family:Jua,sans-serif;font-size:16px;padding:7px 14px;border-radius:999px}
+.title{display:flex;align-items:center;gap:16px;margin-top:14px}
+.title img{width:104px;height:104px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.title h1{font-family:Jua,sans-serif;font-weight:400;font-size:40px;line-height:1.12}
+.title h1 span{display:block;font-size:30px;color:var(--blue)}
+.sub{margin-top:14px;font-size:17px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{background:#fff6bf;font-weight:700;font-size:15px;padding:8px 12px;border-radius:999px}
+.hero-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.btn{font-family:Jua,sans-serif;font-size:21px;text-align:center;padding:16px 8px;border-radius:16px}
+.btn.tel{background:var(--blue);color:#fff}
+.btn.kakao{background:var(--yellow);color:#3a2e00}
+/* 섹션 */
+section{background:#fff;border-radius:24px;padding:22px 18px;margin-top:16px;box-shadow:0 6px 24px rgba(23,105,255,.06);border-top:6px solid var(--blue);scroll-margin-top:76px}
+section.yellow{border-top-color:#f5c400}section.orange{border-top-color:var(--orange)}
+h2{font-family:Jua,sans-serif;font-weight:400;font-size:32px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-family:"Pretendard Variable",sans-serif;font-size:13px;font-weight:800;background:var(--orange);color:#fff;padding:5px 10px;border-radius:999px}
+.desc{color:var(--mut);margin-top:8px;line-height:1.55;font-size:16px}
+table{width:100%;border-collapse:collapse;margin-top:14px}
+th,td{padding:13px 6px;border-bottom:1px solid var(--line);font-size:17px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-size:15px}
+td.p{font-weight:800;color:var(--blue2);white-space:nowrap}
+td.p.o{color:var(--orange)}
+td small{display:block;color:var(--mut);font-weight:400;font-size:14px;margin-top:3px}
+.note{color:var(--mut);font-size:15px;margin-top:12px;line-height:1.55}
+.store{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;background:#fff;border:2.5px solid var(--green);color:#087f3d;font-family:Jua,sans-serif;font-size:20px;padding:15px 10px;border-radius:16px}
+.store .n{background:var(--green);color:#fff;font-family:"Pretendard Variable",sans-serif;font-weight:900;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:18px}
+.store-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.store-grid .store{margin-top:16px}
+.before{text-align:center;color:var(--mut);font-size:14px;margin-top:8px}
+/* SNS 배너 */
+.sns{display:grid;gap:12px;margin-top:16px}
+.sns a{display:flex;align-items:center;gap:14px;min-height:92px;padding:16px;border-radius:20px;color:#fff}
+.sns .ic{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:30px;flex:0 0 auto}
+.sns b{font-family:Jua,sans-serif;font-weight:400;font-size:24px;display:block}
+.sns small{font-size:15px;opacity:.92}
+.sns .go{margin-left:auto;font-family:Jua,sans-serif;font-size:18px;white-space:nowrap}
+.sns .yt{background:linear-gradient(135deg,#ff2d20,#c81e1e)}
+.sns .ig{background:linear-gradient(135deg,#f9ce34,#ee2a7b 55%,#6228d7)}
+.sns .bl{background:linear-gradient(135deg,#03c75a,#028a3e)}
+.contact{display:grid;gap:12px;margin-top:16px}
+.foot{text-align:center;color:var(--mut);margin-top:22px;line-height:1.6;font-size:15px}
+/* 하단 고정 */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);box-shadow:0 -4px 20px rgba(20,33,61,.10)}
+.bottom a{font-family:Jua,sans-serif;font-size:22px;text-align:center;padding:16px 8px;border-radius:16px}
+.bottom .tel{background:var(--blue);color:#fff}
+.bottom .kakao{background:var(--yellow)}
+@media(max-width:420px){.title h1{font-size:34px}.title h1 span{font-size:26px}.title img{width:88px;height:88px}.menu a{font-size:15px}th,td{font-size:16px}}
 </style>
 </head>
 <body>
-
-<!-- 스크롤 시 뜨는 한 줄 슬라이드 목차 -->
-<nav class="slide-toc" id="slideToc" aria-label="빠른 메뉴">
-  <div class="slide-toc-inner">
-    <a class="slide-pill" href="#eva">에바크리닝</a>
-    <a class="slide-pill" href="#glass">유막·발수</a>
-    <a class="slide-pill" href="#headlight">헤드라이트</a>
-    <a class="slide-pill" href="#steam">스팀세차</a>
-    <a class="slide-pill" href="#interior">실내크리닝</a>
-    <a class="slide-pill" href="#detail">디테일세차</a>
-    <a class="slide-pill" href="#package">패키지 할인</a>
-    <a class="slide-pill sns" href="#photos">작업사진·SNS</a>
-    <a class="slide-pill cta-p" href="#contact">상담하기</a>
-  </div>
-</nav>
-
+<nav class="compact" id="compact"><div class="row" id="compactRow">
+<a href="#eva">에바크리닝</a><a href="#yumak">유막·발수</a><a href="#head">헤드라이트</a><a href="#steam">스팀세차</a><a href="#detail">디테일세차</a><a href="#interior">실내크리닝</a><a href="#package">패키지</a><a class="y" href="#sns">작업사진</a><a class="o" href="#contact">상담하기</a>
+</div></nav>
 <div class="wrap">
-  <div class="toc-card" id="tocCard">
-    <div class="toc-head">
-      <div class="toc-title">가격표 목차</div>
-      <div class="toc-sub">눌러서 바로 이동</div>
-    </div>
-    <div class="toc-grid">
-      <a class="toc-btn primary" href="#eva">에바크리닝</a>
-      <a class="toc-btn primary" href="#glass">유막제거<br>+ 발수코팅</a>
-      <a class="toc-btn primary" href="#headlight">헤드라이트<br>복원</a>
-      <a class="toc-btn" href="#steam">스팀세차</a>
-      <a class="toc-btn" href="#detail">디테일세차</a>
-      <a class="toc-btn" href="#interior">실내크리닝</a>
-      <a class="toc-btn" href="#package">패키지 할인</a>
-      <a class="toc-btn yellow" href="#photos">작업사진</a>
-      <a class="toc-btn orange" href="#contact">상담하기</a>
-    </div>
-  </div>
+<header class="hero" id="hero">
+<div class="menu-t">가격표 목차</div><div class="menu-s">눌러서 바로 이동</div>
+<nav class="menu">
+<a class="main" href="#eva">에바크리닝</a><a class="main" href="#yumak">유막제거<br>+발수코팅</a><a class="main" href="#head">헤드라이트<br>복원</a>
+<a href="#steam">스팀세차</a><a href="#detail">디테일세차</a><a href="#interior">실내크리닝</a>
+<a href="#package">패키지 할인</a><a class="y" href="#sns">작업사진</a><a class="o" href="#contact">상담하기</a>
+</nav>
+<span class="badge">출장 디테일링 · 100% 예약제</span>
+<div class="title"><img src="logo.jpg" alt="디테일러명 로고"><h1>디테일러명<span>부산 열정점 가격표</span></h1></div>
+<p class="sub">부산 · 양산 · 김해 어디든 찾아가서 작업합니다.</p>
+<div class="chips"><span>출장비 무료</span><span>100% 예약제</span><span>전화·문자 상담</span></div>
+<div class="hero-btns"><a class="btn tel" href="tel:010-6814-5834">전화 문의</a><a class="btn kakao" href="https://open.kakao.com/o/scCsaf1i">카카오톡 상담</a></div>
+</header>
 
-  <div class="badge"><span class="badge-dot"></span> 출장 디테일링 · 100% 예약제</div>
+<section id="eva"><h2>에바크리닝 <span class="tag">주력 서비스</span></h2>
+<p class="desc">에어컨·히터 냄새의 원인인 에바포레이터를 직접 세척합니다.</p>
+<table><tr><td>현대 · 기아</td><td class="p">12만</td></tr><tr><td>쉐보레 · 쌍용</td><td class="p">13만</td></tr><tr><td>그 외 수입차</td><td class="p">14만</td></tr></table>
+<a class="store" href="https://m.smartstore.naver.com/maxclass/products/12149296621"><span class="n">N</span>네이버스토어에서 결제하기</a>
+<p class="before">결제 전 카톡 상담 먼저 부탁드립니다.</p></section>
 
-  <div class="hero">
-    <img class="hero-logo" src="logo.jpg" alt="디테일러명 부산 열정점">
-    <div class="hero-title">
-      디테일러명<br><span class="accent">부산 열정점</span> 가격표
-    </div>
-  </div>
+<section id="yumak"><h2>유막제거 + 발수코팅 <span class="tag">주력 서비스</span></h2>
+<p class="desc">빗길 시야가 뿌옇고 와이퍼가 떨릴 때, 유막을 제거하고 발수코팅합니다.</p>
+<table><tr><th>차종</th><th>전면</th><th>시야개선 패키지</th><th>전체</th></tr>
+<tr><td>경 · 소형</td><td class="p">4만</td><td class="p o">7만</td><td class="p">11만</td></tr>
+<tr><td>준중형 · 중형 · 대형</td><td class="p">5만</td><td class="p o">8만</td><td class="p">13만</td></tr>
+<tr><td>SUV · 승합</td><td class="p">6만</td><td class="p o">9만</td><td class="p">15만</td></tr></table>
+<p class="note">시야개선 패키지 = 전면 유리 + 1열 측면 + 사이드미러. 전체 작업 시 선루프는 별도 문의.</p>
+<div class="store-grid">
+<a class="store" href="https://m.smartstore.naver.com/maxclass/products/13937986809"><span class="n">N</span>전면 결제</a>
+<a class="store" href="https://m.smartstore.naver.com/maxclass/products/13938043753"><span class="n">N</span>전체 결제</a></div>
+<p class="before">결제 전 카톡 상담 먼저 부탁드립니다.</p></section>
 
-  <p class="hero-desc">
-    <strong>부산 · 양산 · 김해</strong> 어디든 찾아가서 시공합니다. 차량 크기와 원하는 작업만 확인하면 가격을 바로 알 수 있게 정리했어요.
-  </p>
+<section id="head"><h2>헤드라이트 복원 <span class="tag">주력 서비스</span></h2>
+<p class="desc">황변·스크래치로 뿌연 헤드라이트를 복원합니다.</p>
+<table><tr><td>양쪽 복원</td><td class="p">12만~15만</td></tr><tr><td>한쪽 복원</td><td class="p">6만부터</td></tr></table>
+<p class="note">크기·형태·오염도에 따라 현장에서 확인 후 금액을 정합니다.</p>
+<a class="store" href="https://m.smartstore.naver.com/maxclass/products/13938001880"><span class="n">N</span>네이버스토어에서 결제하기</a>
+<p class="before">결제 전 카톡 상담 먼저 부탁드립니다.</p></section>
 
-  <!-- 1. 에바크리닝 -->
-  <section class="section" id="eva">
-    <div class="sec-bar bar-blue"></div>
-    <div class="sec-head">
-      <div class="sec-title">에바크리닝</div>
-      <span class="pill pill-blue">대표 시공</span>
-    </div>
-    <div class="sec-sub">에어컨 · 히터 냄새 제거</div>
-    <div class="row-1col"><span class="row-label">현대 / 기아</span><span class="row-price">12만</span></div>
-    <div class="row-1col"><span class="row-label">쉐보레 / KGM(쌍용)</span><span class="row-price">13만</span></div>
-    <div class="row-1col"><span class="row-label">그 외 수입차</span><span class="row-price">14만</span></div>
-  </section>
+<section id="steam"><h2>스팀세차</h2>
+<table><tr><th>차종</th><th>외부만</th><th>내부 · 외부</th></tr>
+<tr><td>소형 · 경차</td><td class="p">3만</td><td class="p o">5만</td></tr>
+<tr><td>준중형 · 중형</td><td class="p">4만</td><td class="p o">6만</td></tr>
+<tr><td>대형</td><td class="p">4.5만</td><td class="p o">6.5만</td></tr>
+<tr><td>소형 SUV</td><td class="p">4만</td><td class="p o">6만</td></tr>
+<tr><td>준중형 · 중형 SUV</td><td class="p">4.5만</td><td class="p o">7만</td></tr>
+<tr><td>대형 SUV</td><td class="p">5만</td><td class="p o">8만</td></tr>
+<tr><td>승합차</td><td class="p">6만</td><td class="p o">10만</td></tr></table>
+<p class="note">오염도에 따라 추가금이 있을 수 있습니다.</p></section>
 
-  <!-- 2. 유막제거 + 발수코팅 -->
-  <section class="section" id="glass">
-    <div class="sec-bar bar-yellow"></div>
-    <div class="sec-head">
-      <div class="sec-title">유막제거 + 발수코팅</div>
-      <span class="pill pill-yellow">인기 시공</span>
-    </div>
-    <table class="ptable">
-      <thead>
-        <tr>
-          <th>차종</th>
-          <th>전면</th>
-          <th class="blue">시야개선</th>
-          <th>전체</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>경 · 소형</td><td>4만</td><td class="blue">7만</td><td>11만</td></tr>
-        <tr><td>준중형 · 중형 · 대형</td><td>5만</td><td class="blue">8만</td><td>13만</td></tr>
-        <tr><td>SUV · 승합</td><td>6만</td><td class="blue">9만</td><td>15만</td></tr>
-      </tbody>
-    </table>
-    <div class="info-box">시야개선 = 전면 + 1열 측면 + 사이드미러</div>
-    <div class="note">전체 시공 시 선루프는 별도 문의</div>
-  </section>
+<section id="detail"><h2>디테일세차</h2>
+<table>
+<tr><td>디테일 내부세차<small>집중스팀 + 브러쉬 거품세정</small></td><td class="p">12만</td></tr>
+<tr><td>디테일 외부세차<small>철분 + 타르제거 + 페클</small></td><td class="p">12만</td></tr>
+<tr><td>가죽시트 때 빼기<small>1열 시트 원색복원</small></td><td class="p">12만</td></tr>
+<tr><td>철분 + 타르제거</td><td class="p">5만</td></tr>
+<tr><td>카울 + 엔진룸 크리닝</td><td class="p">7만</td></tr>
+<tr><td>엔진룸 크리닝</td><td class="p">3만</td></tr></table></section>
 
-  <!-- 3. 헤드라이트 복원 -->
-  <section class="section" id="headlight">
-    <div class="sec-bar bar-orange"></div>
-    <div class="sec-head">
-      <div class="sec-title">헤드라이트 복원</div>
-      <span class="pill pill-orange">주력</span>
-    </div>
-    <div class="row-1col"><span class="row-label">황변 · 스크래치 UV 훈증 (양쪽)</span><span class="row-price orange">12~15만</span></div>
-    <div class="row-1col"><span class="row-label">한쪽만 시공</span><span class="row-price orange">6만부터</span></div>
-  </section>
+<section id="interior"><h2>실내크리닝</h2>
+<table><tr><th>차종</th><th>세미</th><th>프리미엄</th></tr>
+<tr><td>소형 · 경차</td><td class="p">17만</td><td class="p o">23만</td></tr>
+<tr><td>준중형 · 중형</td><td class="p">19만</td><td class="p o">26만</td></tr>
+<tr><td>대형</td><td class="p">20만</td><td class="p o">29만</td></tr>
+<tr><td>소형 SUV</td><td class="p">20만</td><td class="p o">29만</td></tr>
+<tr><td>준중형 · 중형 SUV</td><td class="p">22만</td><td class="p o">32만</td></tr>
+<tr><td>대형 SUV</td><td class="p">24만</td><td class="p o">35만</td></tr>
+<tr><td>승합차</td><td class="p">30만</td><td class="p o">42만</td></tr></table>
+<p class="note">오염도에 따라 추가금이 있을 수 있습니다.</p></section>
 
-  <!-- 4. 스팀 세차 -->
-  <section class="section" id="steam">
-    <div class="sec-bar bar-blue"></div>
-    <div class="sec-head">
-      <div class="sec-title">스팀 세차</div>
-    </div>
-    <table class="ptable">
-      <thead>
-        <tr>
-          <th>차종</th>
-          <th>외부만</th>
-          <th class="blue">내부 · 외부</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>소형 · 경차</td><td>3만</td><td class="blue">5만</td></tr>
-        <tr><td>준중형 · 중형</td><td>4만</td><td class="blue">6만</td></tr>
-        <tr><td>대형</td><td>4.5만</td><td class="blue">6.5만</td></tr>
-        <tr><td>소형 SUV</td><td>4만</td><td class="blue">6만</td></tr>
-        <tr><td>준중형 · 중형 SUV</td><td>4.5만</td><td class="blue">7만</td></tr>
-        <tr><td>대형 SUV</td><td>5만</td><td class="blue">8만</td></tr>
-        <tr><td>승합차</td><td>6만</td><td class="blue">10만</td></tr>
-      </tbody>
-    </table>
-    <div class="note">오염도에 따라 추가금 있을 수 있습니다</div>
-  </section>
+<section id="package" class="yellow"><h2>패키지 할인</h2>
+<table>
+<tr><td>세차 패키지<small>디테일 외부세차 + 유막제거·발수코팅</small></td><td class="p o">-2만</td></tr>
+<tr><td>악취제거 패키지<small>실내크리닝 + 에바크리닝</small></td><td class="p o">-3만</td></tr>
+<tr><td>VIP 풀 패키지<small>외부스팀세차 + 실내크리닝 + 에바크리닝 + 유막·발수</small></td><td class="p o">-4만</td></tr></table></section>
 
-  <!-- 5. 실내크리닝 -->
-  <section class="section" id="interior">
-    <div class="sec-bar bar-yellow"></div>
-    <div class="sec-head">
-      <div class="sec-title">실내크리닝</div>
-    </div>
-    <table class="ptable">
-      <thead>
-        <tr>
-          <th>차종</th>
-          <th>세미</th>
-          <th class="orange">프리미엄</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>소형 · 경차</td><td>17만</td><td class="orange">23만</td></tr>
-        <tr><td>준중형 · 중형</td><td>19만</td><td class="orange">26만</td></tr>
-        <tr><td>대형</td><td>20만</td><td class="orange">29만</td></tr>
-        <tr><td>소형 SUV</td><td>20만</td><td class="orange">29만</td></tr>
-        <tr><td>준중형 · 중형 SUV</td><td>22만</td><td class="orange">32만</td></tr>
-        <tr><td>대형 SUV</td><td>24만</td><td class="orange">35만</td></tr>
-        <tr><td>승합차</td><td>30만</td><td class="orange">42만</td></tr>
-      </tbody>
-    </table>
-    <div class="note">오염도에 따라 추가금 있을 수 있습니다</div>
-  </section>
+<section id="sns" class="yellow"><h2>SNS 작업사진 보기</h2>
+<div class="sns">
+<a class="yt" href="https://www.youtube.com/@detailer_bae"><span class="ic">▶</span><span><b>유튜브</b><small>실제 시공 영상 · @detailer_bae</small></span><span class="go">보러 가기 ›</span></a>
+<a class="ig" href="https://www.instagram.com/detailer_bae"><span class="ic">◎</span><span><b>인스타그램</b><small>작업사진 · 릴스 · @detailer_bae</small></span><span class="go">보러 가기 ›</span></a>
+<a class="bl" href="https://blog.naver.com/detailer_bae"><span class="ic">N</span><span><b>네이버 블로그</b><small>시공 후기 · detailer_bae</small></span><span class="go">보러 가기 ›</span></a>
+</div></section>
 
-  <!-- 6. 디테일링 세차 -->
-  <section class="section" id="detail">
-    <div class="sec-bar bar-blue"></div>
-    <div class="sec-head">
-      <div class="sec-title">디테일링 세차</div>
-    </div>
-    <div class="row-1col"><span class="row-label">디테일 내부세차<small>집중스팀 + 브러쉬</small></span><span class="row-price">12만</span></div>
-    <div class="row-1col"><span class="row-label">디테일 외부세차<small>철분 + 타르 + 페클</small></span><span class="row-price">12만</span></div>
-    <div class="row-1col"><span class="row-label">가죽시트 때 빼기<small>1열 원색복원</small></span><span class="row-price">12만</span></div>
-    <div class="row-1col"><span class="row-label">철분 + 타르제거</span><span class="row-price">5만</span></div>
-    <div class="row-1col"><span class="row-label">카울 + 엔진룸 크리닝</span><span class="row-price">7만</span></div>
-    <div class="row-1col"><span class="row-label">엔진룸 크리닝</span><span class="row-price">3만</span></div>
-  </section>
-
-  <!-- 7. 패키지 할인 -->
-  <section class="section" id="package">
-    <div class="sec-bar bar-yellow"></div>
-    <div class="sec-head">
-      <div class="sec-title">패키지 할인</div>
-      <span class="pill pill-yellow">함께 받으면 할인</span>
-    </div>
-    <div class="row-1col"><span class="row-label">세차 패키지<small>디테일 외부 + 유막/발수</small></span><span class="row-price ink">-2만</span></div>
-    <div class="row-1col"><span class="row-label">악취제거 패키지<small>실내크리닝 + 에바크리닝</small></span><span class="row-price ink">-3만</span></div>
-    <div class="row-1col"><span class="row-label">VIP 풀 패키지<small>외부스팀 + 실내 + 에바 + 유막</small></span><span class="row-price ink">-4만</span></div>
-  </section>
-
-  <!-- 네이버 스마트스토어 강조 배너 -->
-  <a class="store-banner" href="https://smartstore.naver.com/maxclass" target="_blank" rel="noopener">
-    <div class="store-top">
-      <span class="store-badge">N 네이버 스마트스토어</span>
-      <span class="store-go">스토어 열기 →</span>
-    </div>
-    <div class="store-title">맥스클라스 · 네이버페이 / 카드결제</div>
-    <div class="store-desc">에바크리닝 · 유막제거 · 헤드라이트 복원 온라인 주문 및 현장 카드결제</div>
-  </a>
-
-  <!-- 8. 작업사진 & SNS 채널 -->
-  <section class="section" id="photos">
-    <div class="sec-bar bar-yellow"></div>
-    <div class="sec-head">
-      <div class="sec-title">작업사진 &amp; SNS 채널</div>
-      <span class="pill pill-yellow">실제 시공</span>
-    </div>
-    <div class="sns-grid">
-      <a class="sns-banner" href="https://www.youtube.com/@detailer_bae" target="_blank" rel="noopener">
-        <div class="sns-left">
-          <div class="sns-icon ic-yt">▶</div>
-          <div>
-            <div class="sns-name">유튜브 · 쇼츠 작업영상</div>
-            <div class="sns-desc">@detailer_bae · 에바크리닝·복원 영상</div>
-          </div>
-        </div>
-        <span class="sns-arrow">보기 →</span>
-      </a>
-      <a class="sns-banner" href="https://www.instagram.com/detailer_bae/" target="_blank" rel="noopener">
-        <div class="sns-left">
-          <div class="sns-icon ic-ig">IG</div>
-          <div>
-            <div class="sns-name">인스타그램 · 릴스</div>
-            <div class="sns-desc">@detailer_bae · 전후 비교·현장 기록</div>
-          </div>
-        </div>
-        <span class="sns-arrow">보기 →</span>
-      </a>
-      <a class="sns-banner" href="https://blog.naver.com/detailer_bae" target="_blank" rel="noopener">
-        <div class="sns-left">
-          <div class="sns-icon ic-blog">B</div>
-          <div>
-            <div class="sns-name">네이버 블로그 · 상세 후기</div>
-            <div class="sns-desc">blog.naver.com/detailer_bae</div>
-          </div>
-        </div>
-        <span class="sns-arrow">보기 →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- 9. 상담하기 -->
-  <section class="section" id="contact">
-    <div class="sec-bar bar-orange"></div>
-    <div class="sec-head">
-      <div class="sec-title">예약 · 상담하기</div>
-    </div>
-    <div class="link-list">
-      <a class="ext-btn" href="tel:01068145834">
-        <span>전화 문의 · 예약</span>
-        <span class="sub">010-6814-5834 →</span>
-      </a>
-      <a class="ext-btn" href="https://open.kakao.com/o/scCsaf1i" target="_blank" rel="noopener">
-        <span>카카오톡 1:1 상담</span>
-        <span class="sub">바로 열기 →</span>
-      </a>
-    </div>
-  </section>
-
-  <div class="foot-notice">차량 상태 · 오염도에 따라 금액이 달라질 수 있습니다.</div>
+<section id="contact" class="orange"><h2>상담하기</h2>
+<p class="desc">차종과 가능한 날짜, 주차장 실내·외만 알려주시면 일정 잡아드립니다.</p>
+<div class="contact">
+<a class="btn tel" href="tel:010-6814-5834">전화 문의 010-6814-5834</a>
+<a class="btn kakao" href="https://open.kakao.com/o/scCsaf1i">카카오톡 1:1 상담</a>
+<a class="store" style="margin-top:0" href="https://smartstore.naver.com/maxclass"><span class="n">N</span>네이버 스마트스토어 맥스클라스</a>
 </div>
+<p class="before">스토어 결제 전 카톡 상담 먼저 부탁드립니다.</p></section>
 
-<div class="sticky-bar">
-  <div class="sticky-inner">
-    <a class="cta cta-call" href="tel:01068145834">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-      전화 문의
-    </a>
-    <a class="cta cta-kakao" href="https://open.kakao.com/o/scCsaf1i" target="_blank" rel="noopener">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.48 3 2 6.58 2 11c0 2.8 1.84 5.26 4.62 6.66-.16.58-.58 2.1-.67 2.43-.11.41.15.4.32.29.13-.09 2.08-1.41 2.92-1.98.89.13 1.82.2 2.81.2 5.52 0 10-3.58 10-8s-4.48-8-10-8z"/></svg>
-      카톡 상담
-    </a>
-  </div>
+<p class="foot">차량 상태 · 오염도에 따라 금액이 달라질 수 있습니다.<br>부산 · 양산 · 김해 출장비 무료 · 100% 예약제</p>
 </div>
-
+<div class="bottom"><a class="tel" href="tel:010-6814-5834">☎ 전화 문의</a><a class="kakao" href="https://open.kakao.com/o/scCsaf1i">● 카톡 상담</a></div>
 <script>
-  const tocCard = document.getElementById('tocCard');
-  const slideToc = document.getElementById('slideToc');
-  const pills = Array.from(slideToc.querySelectorAll('.slide-pill'));
-  const sections = pills.map(p => document.querySelector(p.getAttribute('href'))).filter(Boolean);
-
-  function onScroll() {
-    const rect = tocCard.getBoundingClientRect();
-    if (rect.bottom < 10) {
-      slideToc.classList.add('visible');
-    } else {
-      slideToc.classList.remove('visible');
-    }
-
-    let currentId = sections[0]?.id;
-    for (const sec of sections) {
-      if (sec.getBoundingClientRect().top <= 110) {
-        currentId = sec.id;
-      }
-    }
-    pills.forEach(p => {
-      const match = p.getAttribute('href') === '#' + currentId;
-      p.classList.toggle('active', match);
-      if (match && slideToc.classList.contains('visible')) {
-        p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-      }
-    });
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
+const compact=document.getElementById('compact'),hero=document.getElementById('hero');
+new IntersectionObserver(e=>{compact.classList.toggle('on',!e[0].isIntersecting)},{threshold:0}).observe(hero);
+const links=[...document.querySelectorAll('#compactRow a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+secs.forEach(s=>{if(s)new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id));}})},{rootMargin:'-40% 0px -55% 0px'}).observe(s)});
 </script>
 </body>
 </html>
